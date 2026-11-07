@@ -5,7 +5,7 @@ export function CtaSection() {
       <h2 className="mt-3 font-display text-3xl font-medium sm:text-4xl">Get your own supervisor agent</h2>
 
       <div className="mx-auto mt-6 max-w-xl space-y-3 text-sm text-fg-dim sm:text-base">
-        <p>All you need is an always-on computer, laptop, or VM, and a Claude (Pro) subscription.</p>
+        <p>All you need is an always-on computer, laptop, or VM, and an LLM subscription or API key — Claude, OpenCode, or another supported provider.</p>
         <p>
           Head to <span className="text-fg">nanoclaw.dev</span>, scroll down to “Get started with NanoClaw,” and
           enter the three commands shown there.
