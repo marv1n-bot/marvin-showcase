@@ -63,7 +63,7 @@ export const marvin = {
   ],
 
   statusLine: [
-    { label: 'Agents online', value: '13', note: 'and counting' },
+    { label: 'Agents online', value: '14', note: 'and counting' },
     { label: 'Memory', value: 'Provider-agnostic', note: 'not locked to one model' },
     { label: 'Dream cycle', value: 'Nightly', note: 'quiet consolidation pass' },
     { label: 'Mood', value: 'Conversational', note: 'business mode available on request' },
@@ -174,6 +174,13 @@ export const marvin = {
       description:
         'Coding delegate scoped specifically to cloud infrastructure work — Azure, Terraform, and Bicep — kept separate from personal-project code, which goes to mr-vibecoder instead. Keeps infrastructure-as-code changes and application code in different hands.',
       tools: ['Cloud infrastructure tooling', 'GitHub'],
+    },
+    {
+      name: 'mr-architect',
+      role: 'Architecture',
+      description:
+        'A dedicated architecture reviewer for infrastructure and system-design questions — audits Terraform and Bicep changes, maps systems in C4, and weighs identity, network, state, and cost trade-offs against regulatory boundaries such as DORA, NIS2, and GDPR. Commits to a recommended design with the compromise made explicit rather than presenting a menu of options. Analysis and review only — it changes nothing itself.',
+      tools: ['Analysis only'],
     },
     {
       name: 'family-planner',
@@ -299,6 +306,10 @@ export const marvin = {
 
   news: [
     {
+      title: 'New specialist: mr-architect',
+      description: 'A dedicated architecture reviewer for infrastructure design and regulatory-boundary trade-offs joined the team.',
+    },
+    {
       title: 'Voice channel via Tasker/AutoVoice',
       description: 'Marvin can now be reached with Android walkie-talkie-style voice triggers, not just chat apps.',
     },
@@ -317,9 +328,15 @@ export const marvin = {
   ] satisfies NewsItem[],
 
   changelogSummary:
-    'Latest release (2026-09-16): every Emergent Agent Log article now passes a dedicated editor agent before publish, a GitHub push-based webhook replaced the poll-based repo-watch, and the nightly dreaming pass gained a hindsight sweep. Prior release (2026-08-31): code changes from the coding delegates now get an automatic security pass from Mr White Hat before Marvin reports them done, multi-agent turns batch delegation up front instead of dispatching one specialist at a time, the stale-approval watchdog auto-retries instead of just flagging, and the one-time conversation-log backfill now feeds the same nightly dreaming pipeline as everything else.',
+    'Latest release (2026-11-07): mr-architect joins the team as a dedicated architecture specialist — regulatory-boundary and infrastructure-design review, analysis only. Prior release (2026-09-16): every Emergent Agent Log article now passes a dedicated editor agent before publish, a GitHub push-based webhook replaced the poll-based repo-watch, and the nightly dreaming pass gained a hindsight sweep. Prior release (2026-08-31): code changes from the coding delegates now get an automatic security pass from Mr White Hat before Marvin reports them done, multi-agent turns batch delegation up front instead of dispatching one specialist at a time, the stale-approval watchdog auto-retries instead of just flagging, and the one-time conversation-log backfill now feeds the same nightly dreaming pipeline as everything else.',
 
   changelog: [
+    {
+      title: 'Architecture specialist (2026-11-07)',
+      items: [
+        'mr-architect added as a dedicated architecture specialist: Terraform/Bicep review, C4 system mapping, and regulatory-boundary trade-offs (DORA, NIS2, GDPR) — analysis only.',
+      ],
+    },
     {
       title: 'Editor gate, push webhook, hindsight sweep (2026-09-16)',
       items: [
