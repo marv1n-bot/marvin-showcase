@@ -180,7 +180,7 @@ export const marvin = {
       role: 'Architecture',
       description:
         'A dedicated architecture reviewer for infrastructure and system-design questions — audits Terraform and Bicep changes, maps systems in C4, and weighs identity, network, state, and cost trade-offs against regulatory boundaries such as DORA, NIS2, and GDPR. Commits to a recommended design with the compromise made explicit rather than presenting a menu of options. Analysis and review only — it changes nothing itself.',
-      tools: ['Analysis only'],
+      tools: ['Structurizr DSL / C4 export'],
     },
     {
       name: 'family-planner',
