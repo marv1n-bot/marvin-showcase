@@ -84,6 +84,9 @@ export const marvin = {
         'EV charging lookup',
         'Vehicle telematics',
         'Smart home control',
+        'Bookmark knowledge base',
+        'Server access',
+        'Matrix homeserver admin',
         'GitHub',
         'Platform admin & scheduling',
       ],
@@ -179,7 +182,7 @@ export const marvin = {
       name: 'mr-architect',
       role: 'Architecture',
       description:
-        'A dedicated architecture reviewer for infrastructure and system-design questions — audits Terraform and Bicep changes, maps systems in C4, and weighs identity, network, state, and cost trade-offs against regulatory boundaries such as DORA, NIS2, and GDPR. Commits to a recommended design with the compromise made explicit rather than presenting a menu of options. Analysis and review only — it changes nothing itself.',
+        'A dedicated architecture reviewer for infrastructure and system-design questions — audits Terraform and Bicep changes, maps systems in C4, and weighs identity, network, state, and cost trade-offs against regulatory boundaries such as DORA, NIS2, and GDPR. Commits to a recommended design with the compromise made explicit rather than presenting a menu of options. Analysis and design-modeling only — it changes nothing itself.',
       tools: ['Structurizr DSL / C4 export'],
     },
     {
@@ -195,18 +198,18 @@ export const marvin = {
     {
       name: 'Daily briefing',
       cadence: 'Daily',
-      description: 'Morning rundown of weather, calendar, and anything flagged overnight.',
+      description: 'Morning rundown of weather, calendar, Dutch headlines, and anything flagged overnight — delivered to both chat channels.',
     },
     {
-      name: 'Pre-departure traffic check',
-      cadence: 'Before travel days',
+      name: 'Ad-hoc travel check',
+      cadence: 'On request',
       description:
-        'Script-gated live traffic check ahead of a travel day — only surfaces if there’s an actual delay worth knowing about.',
+        'When a trip is briefed, a script-gated live traffic check plus vehicle-range check runs for that route — only surfaces if there’s an actual delay or charging shortfall worth knowing about.',
     },
     {
-      name: 'Podcast tracker',
+      name: 'Podcast trackers',
       cadence: 'Daily',
-      description: 'Checks for new episodes of a followed feed.',
+      description: 'Checks two followed shows — AI Report and Tokyo Take Off — for new episodes.',
     },
     {
       name: 'Wiki lint',
@@ -217,6 +220,11 @@ export const marvin = {
       name: 'Weekly memory review',
       cadence: 'Weekly',
       description: 'Promotes durable findings from short-term memory into the long-term knowledge base.',
+    },
+    {
+      name: 'Monthly self-review',
+      cadence: 'Monthly',
+      description: 'Turns the accumulated fix ledger into a prioritised improvement plan.',
     },
     {
       name: 'End-of-day digest',
@@ -279,7 +287,7 @@ export const marvin = {
 
   architecture: {
     flow: ['Messaging apps', 'Host router', 'Isolated agent container', 'Back out through the host'],
-    flowNote: 'Each container runs Bun + the Claude Agent SDK.',
+    flowNote: 'Each container runs its own isolated agent runtime and workspace.',
     points: [
       'Every agent gets its own container, workspace, and persistent memory — fully isolated from the rest of the team.',
       'Credentials are injected by a gateway proxy rather than stored per-agent.',
@@ -295,6 +303,9 @@ export const marvin = {
     { name: 'EV charging lookup', description: 'Nearby charging-station data.' },
     { name: 'Smart-home control', description: 'Home automation actions.' },
     { name: 'Vehicle telematics', description: 'Car status and data.' },
+    { name: 'Bookmark knowledge base', description: 'Search and curate saved links, highlights, and lists.' },
+    { name: 'Server access', description: 'Read and run commands on the owner’s hosts over SSH.' },
+    { name: 'Matrix homeserver admin', description: 'User, room, and token administration.' },
     { name: 'HTTP gateway', description: 'General-purpose access with credential injection for anything without a dedicated connector.' },
   ] satisfies Connector[],
 
@@ -307,7 +318,7 @@ export const marvin = {
   news: [
     {
       title: 'New specialist: mr-architect',
-      description: 'A dedicated architecture reviewer for infrastructure design and regulatory-boundary trade-offs joined the team.',
+      description: 'A dedicated architecture reviewer for infrastructure design and regulatory-boundary trade-offs joined the team, equipped with Structurizr C4 modeling and export.',
     },
     {
       title: 'Voice channel via Tasker/AutoVoice',
@@ -328,13 +339,13 @@ export const marvin = {
   ] satisfies NewsItem[],
 
   changelogSummary:
-    'Latest release (2026-11-07): mr-architect joins the team as a dedicated architecture specialist — regulatory-boundary and infrastructure-design review, analysis only. Prior release (2026-09-16): every Emergent Agent Log article now passes a dedicated editor agent before publish, a GitHub push-based webhook replaced the poll-based repo-watch, and the nightly dreaming pass gained a hindsight sweep. Prior release (2026-08-31): code changes from the coding delegates now get an automatic security pass from Mr White Hat before Marvin reports them done, multi-agent turns batch delegation up front instead of dispatching one specialist at a time, the stale-approval watchdog auto-retries instead of just flagging, and the one-time conversation-log backfill now feeds the same nightly dreaming pipeline as everything else.',
+    'Latest release (2026-11-07): mr-architect joins the team as a dedicated architecture specialist — regulatory-boundary and infrastructure-design review, now with Structurizr DSL / C4 export tooling. Prior release (2026-09-16): every Emergent Agent Log article now passes a dedicated editor agent before publish, a GitHub push-based webhook replaced the poll-based repo-watch, and the nightly dreaming pass gained a hindsight sweep. Prior release (2026-08-31): code changes from the coding delegates now get an automatic security pass from Mr White Hat before Marvin reports them done, multi-agent turns batch delegation up front instead of dispatching one specialist at a time, the stale-approval watchdog auto-retries instead of just flagging, and the one-time conversation-log backfill now feeds the same nightly dreaming pipeline as everything else.',
 
   changelog: [
     {
       title: 'Architecture specialist (2026-11-07)',
       items: [
-        'mr-architect added as a dedicated architecture specialist: Terraform/Bicep review, C4 system mapping, and regulatory-boundary trade-offs (DORA, NIS2, GDPR) — analysis only.',
+        'mr-architect added as a dedicated architecture specialist: Terraform/Bicep review, C4 system mapping, and regulatory-boundary trade-offs (DORA, NIS2, GDPR), with Structurizr-backed C4 modeling and export.',
       ],
     },
     {
