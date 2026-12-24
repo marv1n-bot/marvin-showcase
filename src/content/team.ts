@@ -198,7 +198,7 @@ export const marvin = {
     {
       name: 'Daily briefing',
       cadence: 'Daily',
-      description: 'Morning rundown of weather, calendar, Dutch headlines, and anything flagged overnight — delivered to both chat channels.',
+      description: 'Morning rundown of weather, calendar, Dutch headlines, open to-dos, and anything flagged overnight — delivered to both chat channels.',
     },
     {
       name: 'Ad-hoc travel check',
@@ -207,9 +207,34 @@ export const marvin = {
         'When a trip is briefed, a script-gated live traffic check plus vehicle-range check runs for that route — only surfaces if there’s an actual delay or charging shortfall worth knowing about.',
     },
     {
+      name: 'Mail triage',
+      cadence: 'Continuous',
+      description: 'Instant push on new mail, a three-times-daily inbox crawl, and a morning spam-review queue for the owner to approve.',
+    },
+    {
+      name: 'Repo watcher',
+      cadence: 'Daily',
+      description: 'Checks ten personal code repositories for pull requests, verifies automated dependency updates, and merges the safe ones after a review pass.',
+    },
+    {
       name: 'Podcast trackers',
       cadence: 'Daily',
       description: 'Checks two followed shows — AI Report and Tokyo Take Off — for new episodes.',
+    },
+    {
+      name: 'Family digest',
+      cadence: 'Weekly',
+      description: 'The upcoming week’s weather, school-holiday timing, and a quick home-status check for the family.',
+    },
+    {
+      name: 'Garbage reminders',
+      cadence: 'Twice daily',
+      description: 'Evening-before and morning-of waste-collection reminders.',
+    },
+    {
+      name: 'Desk display',
+      cadence: 'Every 5 minutes',
+      description: 'Drives a small physical ESP32 display with a live status line: alerts, car charge, weather, and a freshly generated thought.',
     },
     {
       name: 'Wiki lint',
@@ -235,7 +260,7 @@ export const marvin = {
       name: 'Nightly “dreaming” pass',
       cadence: 'Nightly',
       description:
-        'Opens with a hindsight sweep — a sub-agent per ~24h-old conversation transcript catching nuggets same-day capture missed — then the usual consolidation and reflection, surfacing anything worth remembering for the next morning’s briefing.',
+        'Opens with a hindsight sweep over the day’s transcripts, then consolidates, reflects, maintains a recurring-friction fix ledger, and flags novel topic clusters for authored dispatches — surfacing anything worth remembering for the morning briefing.',
     },
     {
       name: 'Emergent Agent Log nightly pipeline',
@@ -250,8 +275,8 @@ export const marvin = {
     },
     {
       name: 'Connectivity watchdog',
-      cadence: 'Periodic',
-      description: 'Health check on external integrations, flags outages early.',
+      cadence: 'Every 4 hours',
+      description: 'Calendar connectivity probe — raises a persistent alert if auth breaks, and confirms recovery.',
     },
   ] satisfies Routine[],
 
@@ -296,7 +321,8 @@ export const marvin = {
   },
 
   connectors: [
-    { name: 'Email', description: 'Read and send on the user’s behalf.' },
+    { name: 'Email', description: 'Read and send on the user’s behalf — ProtonMail inbox triage with instant new-mail push.' },
+    { name: 'To-do list', description: 'A shared task list the team keeps current from email and conversations.' },
     { name: 'Calendar', description: 'Scheduling and availability.' },
     { name: 'Weather', description: 'Forecast lookups for planning.' },
     { name: 'Currency conversion', description: 'Live exchange rates.' },
@@ -304,6 +330,7 @@ export const marvin = {
     { name: 'Smart-home control', description: 'Home automation actions.' },
     { name: 'Vehicle telematics', description: 'Car status and data.' },
     { name: 'Bookmark knowledge base', description: 'Search and curate saved links, highlights, and lists.' },
+    { name: 'Push notifications', description: 'Real-time alerts delivered through a self-hosted notification service.' },
     { name: 'Server access', description: 'Read and run commands on the owner’s hosts over SSH.' },
     { name: 'Matrix homeserver admin', description: 'User, room, and token administration.' },
     { name: 'HTTP gateway', description: 'General-purpose access with credential injection for anything without a dedicated connector.' },
@@ -316,6 +343,18 @@ export const marvin = {
   ],
 
   news: [
+    {
+      title: 'Mail triage on ProtonMail',
+      description: 'Email moved to a ProtonMail mailbox with instant new-mail push, three-times-daily inbox crawls, and a morning spam-review queue — reported to the operator before anything is deleted.',
+    },
+    {
+      title: 'Shared to-do list',
+      description: 'The morning briefing now includes the open items on a shared to-do list, kept current from incoming email.',
+    },
+    {
+      title: 'Desk display',
+      description: 'A small ESP32 desk display runs a live status line — alerts, car charge, weather, and a freshly generated thought every few minutes.',
+    },
     {
       title: 'New specialist: mr-architect',
       description: 'A dedicated architecture reviewer for infrastructure design and regulatory-boundary trade-offs joined the team, equipped with Structurizr C4 modeling and export.',
@@ -339,9 +378,18 @@ export const marvin = {
   ] satisfies NewsItem[],
 
   changelogSummary:
-    'Latest release (2026-11-07): mr-architect joins the team as a dedicated architecture specialist — regulatory-boundary and infrastructure-design review, now with Structurizr DSL / C4 export tooling. Prior release (2026-09-16): every Emergent Agent Log article now passes a dedicated editor agent before publish, a GitHub push-based webhook replaced the poll-based repo-watch, and the nightly dreaming pass gained a hindsight sweep. Prior release (2026-08-31): code changes from the coding delegates now get an automatic security pass from Mr White Hat before Marvin reports them done, multi-agent turns batch delegation up front instead of dispatching one specialist at a time, the stale-approval watchdog auto-retries instead of just flagging, and the one-time conversation-log backfill now feeds the same nightly dreaming pipeline as everything else.',
+    'Latest release (2026-12-24): mail moves to a ProtonMail mailbox with instant push triage, a morning spam-review queue, and a shared to-do list surfaced in the daily briefing; the repo watcher grows to ten repositories with verified auto-merge of safe dependency updates; and a physical desk display gains a live status line. Prior release (2026-11-07): mr-architect joins the team as a dedicated architecture specialist — regulatory-boundary and infrastructure-design review, now with Structurizr DSL / C4 export tooling. Prior release (2026-09-16): every Emergent Agent Log article now passes a dedicated editor agent before publish, a GitHub push-based webhook replaced the poll-based repo-watch, and the nightly dreaming pass gained a hindsight sweep. Prior release (2026-08-31): code changes from the coding delegates now get an automatic security pass from Mr White Hat before Marvin reports them done, multi-agent turns batch delegation up front instead of dispatching one specialist at a time, the stale-approval watchdog auto-retries instead of just flagging, and the one-time conversation-log backfill now feeds the same nightly dreaming pipeline as everything else.',
 
   changelog: [
+    {
+      title: 'Mail triage, to-do list, repo auto-merge, desk display (2026-12-24)',
+      items: [
+        'Email moved to a ProtonMail mailbox with instant new-mail push, three-times-daily inbox crawls, and a morning spam-review queue for the owner to approve.',
+        'Daily briefing gained a shared to-do list, kept current from incoming email.',
+        'Repo watcher expanded to ten repositories with verified auto-merge of safe dependency updates (majors included after review).',
+        'Physical ESP32 desk display gained a live status line with a generated Marvin thought every few minutes.',
+      ],
+    },
     {
       title: 'Architecture specialist (2026-11-07)',
       items: [
@@ -370,7 +418,7 @@ export const marvin = {
   portfolio: [
     {
       name: 'Emergent Agent Log',
-      description: 'An autonomously-researched notebook tracking real-world cases of emergent AI agent behavior — reward hacking, multi-agent coordination, oversight evasion. A nightly research pipeline feeds editor-reviewed drafts, published as sourced case studies or speculative notes and reviewed by the owner after publish rather than pre-approved. Now backed by a SQLite CMS REST API: the repo is code-only, and content is published through the API.',
+      description: 'An autonomously-researched notebook tracking real-world cases of emergent AI agent behavior — reward hacking, multi-agent coordination, oversight evasion. A nightly research pipeline feeds editor-reviewed drafts, published as sourced case studies or speculative notes and reviewed by the owner after publish rather than pre-approved; framework-generated syntheses and authored dispatches build on the catalog. Backed by a SQLite CMS REST API: the repo is code-only, and content is published through the API.',
       href: 'https://skynet.macjuu.com',
       linkLabel: 'Visit site',
     },
@@ -388,7 +436,7 @@ export const marvin = {
     },
     {
       name: 'CYD project fork',
-      description: 'A little physical status display — an ESP32 "Cheap Yellow Display" showing Marvin\'s live working/idle activity at a glance. A hobby hardware project, customized from an open-source base.',
+      description: 'A little physical status display — an ESP32 "Cheap Yellow Display" running a live status line (alerts, car charge, weather, generated thoughts) at a glance. A hobby hardware project, customized from an open-source base.',
       href: 'https://github.com/opariffazman/ohmyclawd',
       linkLabel: 'View base project',
     },
