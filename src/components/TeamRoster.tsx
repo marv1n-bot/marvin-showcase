@@ -41,7 +41,12 @@ function MemberCard({ member, compact = false }: { member: TeamMember; compact?:
 export function TeamRoster({ team, retiredNote }: { team: TeamMember[]; retiredNote: string }) {
   const narrator = team.find((member) => member.isNarrator);
   const others = team.filter((member) => !member.isNarrator);
-  const roots = others.filter((member) => !member.lead);
+  const hasChildren = (member: TeamMember) => others.some((child) => child.lead === member.name);
+  // Lead cards carry sub-agent cards underneath, making them taller than the rest —
+  // keep them at the end so the plain cards above align in even rows.
+  const roots = others
+    .filter((member) => !member.lead)
+    .sort((a, b) => Number(hasChildren(a)) - Number(hasChildren(b)));
 
   return (
     <section id="team" className="border-t border-line">
