@@ -1,56 +1,96 @@
 import Image from 'next/image';
 
-import type { Marvin } from '@/content/team';
+import type { Marvin, Tone } from '@/content/team';
+
+import { tones } from './tones';
+
+const statTones: Tone[] = ['electric', 'flame', 'jade', 'plum'];
 
 export function Hero({ marvin }: { marvin: Marvin }) {
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden bg-void px-6 py-28 sm:px-10 lg:px-16">
-      <Image
-        src="/hero-robot.jpg"
-        alt="Close-up of a white toy robot against a blue and pink gradient background"
-        fill
-        priority
-        sizes="100vw"
-        className="-z-30 object-cover object-[65%_30%] grayscale contrast-110 brightness-90"
-      />
-      <div className="pointer-events-none absolute inset-0 -z-25 bg-cyan/25 mix-blend-color" />
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(to_right,rgba(10,13,16,0.96)_0%,rgba(10,13,16,0.75)_38%,rgba(10,13,16,0.35)_65%,rgba(10,13,16,0.65)_100%)]" />
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(to_top,rgba(10,13,16,0.9)_0%,rgba(10,13,16,0.1)_45%,rgba(10,13,16,0.55)_100%)]" />
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgba(79,214,196,0.14)_0%,transparent_60%)]" />
-      <div className="pointer-events-none absolute inset-0 -z-20 scanlines" />
-
-      <p className="font-display text-xs uppercase tracking-[0.4em] text-accent">Agent platform / supervisor unit</p>
-      <h1 className="mt-4 max-w-3xl font-display text-6xl font-bold uppercase leading-[0.95] tracking-tight text-balance sm:text-8xl">
-        {marvin.name}
-      </h1>
-      <p className="mt-6 max-w-xl text-lg text-fg-dim sm:text-xl">{marvin.tagline}</p>
-
-      <div className="mt-8 max-w-2xl space-y-4 text-sm text-fg-dim sm:text-base">
-        {marvin.intro.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </div>
-
-      <div className="mt-12 grid grid-cols-2 gap-6 border-t border-line pt-8 sm:grid-cols-4">
-        {marvin.statusLine.map((stat) => (
-          <div key={stat.label}>
-            <div className="font-display text-xl font-medium text-accent sm:text-2xl">{stat.value}</div>
-            <div className="mt-1 text-xs uppercase tracking-wide text-fg-dim">{stat.label}</div>
-            {stat.note && <div className="text-xs text-fg-dim/60">{stat.note}</div>}
+    <section id="top" className="relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 grid-paper opacity-80" aria-hidden />
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 pb-16 pt-14 sm:px-10 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:pb-24 lg:pt-20">
+        <div className="flex flex-col justify-center lg:col-span-7">
+          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.28em] text-ink-soft">
+            <span className="h-2 w-2 bg-electric" aria-hidden />
+            Agent platform / supervisor unit
           </div>
-        ))}
+          <h1 className="mt-6 font-display text-[clamp(4rem,15vw,10rem)] font-black uppercase leading-[0.82] tracking-[-0.045em] text-ink">
+            {marvin.name}
+          </h1>
+          <p className="mt-8 max-w-xl font-display text-xl font-medium leading-snug text-ink sm:text-2xl">
+            {marvin.tagline}
+          </p>
+          <div className="mt-6 max-w-2xl space-y-4 text-sm leading-relaxed text-ink-soft sm:text-base">
+            {marvin.intro.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a
+              href="#team"
+              className="inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-paper transition hover:bg-ink-soft"
+            >
+              Meet the team <span aria-hidden>→</span>
+            </a>
+            <a
+              href="#why"
+              className="inline-flex items-center gap-2 rounded-md border border-ink/25 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-ink transition hover:border-ink"
+            >
+              Why me? <span aria-hidden>→</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="lg:col-span-5">
+          <figure>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-ink/15 bg-paper-deep">
+              <Image
+                src="/hero-robot.jpg"
+                alt="Close-up of a white toy robot against a blue and pink gradient background"
+                fill
+                priority
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover object-[65%_30%] grayscale contrast-110"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-electric/10 mix-blend-multiply" aria-hidden />
+              <span className="absolute left-4 top-4 rounded-sm bg-paper px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-ink">
+                Fig. 01
+              </span>
+            </div>
+            <figcaption className="mt-3 flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">
+              <span>Supervisor unit — not to scale</span>
+              <a
+                href="https://www.pexels.com/photo/close-up-shot-of-white-toy-robot-on-blue-and-pink-background-8294661/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-ink/20 underline-offset-2 transition hover:text-ink-soft"
+              >
+                Photo by Pavel Danilyuk
+              </a>
+            </figcaption>
+          </figure>
+        </div>
       </div>
 
-      <p className="absolute bottom-4 right-6 text-[11px] leading-snug text-fg-dim/50 sm:right-10 lg:right-16">
-        <a
-          href="https://www.pexels.com/photo/close-up-shot-of-white-toy-robot-on-blue-and-pink-background-8294661/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline decoration-fg-dim/30 underline-offset-2 hover:text-fg-dim/80"
-        >
-          Photo by Pavel Danilyuk
-        </a>
-      </p>
+      <div className="relative border-y border-line bg-card">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-line sm:grid-cols-4">
+          {marvin.statusLine.map((stat, index) => (
+            <div key={stat.label} className="bg-card px-5 py-6 sm:px-8 sm:py-8">
+              <dd
+                className={`font-display text-4xl font-black leading-none tracking-tight sm:text-5xl ${tones[statTones[index % statTones.length]].text}`}
+              >
+                {stat.value}
+              </dd>
+              <dt className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink">
+                {stat.label}
+              </dt>
+              {stat.note && <p className="mt-1 text-xs leading-snug text-ink-faint">{stat.note}</p>}
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }

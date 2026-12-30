@@ -1,41 +1,52 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-void: #0a0d10;
-  --color-panel: #10151a;
-  --color-panel-light: #171d24;
-  --color-line: rgba(255, 255, 255, 0.08);
-  --color-cyan: #4fd6c4;
-  --color-cyan-dim: rgba(79, 214, 196, 0.35);
-  --color-accent: #a78bfa;
-  --color-accent-dim: rgba(167, 139, 250, 0.35);
-  --color-amber: #e8a33d;
-  --color-fg: #dce7e4;
-  --color-fg-dim: rgba(220, 231, 228, 0.6);
-  --font-display: var(--font-mono), ui-monospace, 'SFMono-Regular', monospace;
-  --font-body: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #f2efe6;
+  --color-paper-deep: #e7e2d5;
+  --color-card: #fbf9f3;
+  --color-ink: #14171b;
+  --color-ink-soft: #3f4750;
+  --color-ink-faint: #69727d;
+  --color-line: rgba(20, 23, 27, 0.14);
+  --color-electric: #1f45e8;
+  --color-electric-soft: #dbe2ff;
+  --color-flame: #c03a12;
+  --color-flame-soft: #ffdccf;
+  --color-beam: #8a5f00;
+  --color-beam-soft: #ffefb8;
+  --color-jade: #08695c;
+  --color-jade-soft: #c8f0e7;
+  --color-plum: #5636c4;
+  --color-plum-soft: #e3dbff;
+  --font-display: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
+  --font-body: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, 'SFMono-Regular', monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
-  background: var(--color-void);
-  color: var(--color-fg);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
 .text-balance {
   text-wrap: balance;
 }
 
-.scanlines {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.035) 0px,
-    rgba(255, 255, 255, 0.035) 1px,
-    transparent 1px,
-    transparent 3px
-  );
+.grid-paper {
+  background-image:
+    linear-gradient(to right, rgba(20, 23, 27, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 23, 27, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
 }

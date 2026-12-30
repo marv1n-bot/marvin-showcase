@@ -1,48 +1,69 @@
-import type { Connector } from '@/content/team';
+import type { Connector, Tone } from '@/content/team';
+
+import { SectionHeader } from './SectionHeader';
+import { tones } from './tones';
+
+const monogramTones: Tone[] = ['electric', 'flame', 'jade', 'plum', 'beam', 'ink'];
 
 export function ConnectorsSection({
   connectors,
   adminTools,
-  changelogSummary,
 }: {
   connectors: Connector[];
   adminTools: string[];
-  changelogSummary: string;
 }) {
   return (
-    <section id="connectors" className="border-t border-line px-6 py-16 sm:px-10 lg:px-16">
-      <p className="font-display text-xs uppercase tracking-[0.4em] text-accent">Reach</p>
-      <h2 className="mt-3 font-display text-2xl font-medium sm:text-3xl">Connectors &amp; MCP servers</h2>
-      <p className="mt-2 max-w-xl text-fg-dim">
-        Marvin and the team reach external services through MCP (Model Context Protocol) tools.
-      </p>
+    <section id="connectors" className="border-t border-line">
+      <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:px-12 lg:py-28">
+        <SectionHeader
+          index="05"
+          eyebrow="Reach"
+          title="Connectors & MCP servers"
+          lede="Marvin and the team reach external services through MCP (Model Context Protocol) tools."
+          tone="plum"
+        />
 
-      <dl className="mt-8 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
-        {connectors.map((connector) => (
-          <div key={connector.name} className="border-b border-line pb-4">
-            <dt className="font-display text-sm uppercase tracking-wide text-fg">{connector.name}</dt>
-            <dd className="mt-1 text-sm text-fg-dim">{connector.description}</dd>
-          </div>
-        ))}
-      </dl>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {connectors.map((connector, index) => {
+            const tone = tones[monogramTones[index % monogramTones.length]];
+            return (
+              <article
+                key={connector.name}
+                className="flex gap-4 rounded-lg border border-line bg-card p-4"
+              >
+                <span
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-md border-2 border-line font-mono text-sm font-bold ${tone.text}`}
+                  aria-hidden
+                >
+                  {connector.monogram}
+                </span>
+                <div>
+                  <h3 className="font-display text-sm font-bold uppercase tracking-wide text-ink">
+                    {connector.name}
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-soft">{connector.description}</p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
 
-      <div className="mt-10 rounded-lg border border-line bg-panel p-6">
-        <p className="font-display text-xs uppercase tracking-wide text-accent">Admin tooling</p>
-        <ul className="mt-3 space-y-2 text-sm text-fg-dim">
-          {adminTools.map((tool) => (
-            <li key={tool} className="flex gap-2">
-              <span aria-hidden className="text-accent">
-                ▸
-              </span>
-              <span>{tool}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div id="changelog" className="mt-10 rounded-lg border border-line bg-panel p-6">
-        <p className="font-display text-xs uppercase tracking-wide text-accent">Changelog</p>
-        <p className="mt-3 text-sm text-fg-dim">{changelogSummary}</p>
+        <div className="mt-8 rounded-lg border border-ink/15 bg-paper-deep p-6 sm:p-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-faint">
+            Admin tooling
+          </p>
+          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {adminTools.map((tool) => (
+              <li
+                key={tool}
+                className="flex gap-2.5 text-sm leading-relaxed text-ink-soft sm:text-base"
+              >
+                <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 bg-ink" />
+                <span>{tool}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

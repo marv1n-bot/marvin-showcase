@@ -1,12 +1,17 @@
 /**
- * Single source of truth for every fact on the site. Add a team member by
- * pushing into `team`, a news item into `news`, a portfolio entry into
- * `portfolio` — the page renders all three without any other code changes.
+ * Single source of truth for every fact on the site.
+ *
+ * Each fact has one home: the roster describes current roles, routines
+ * describes current schedules, connectors describes reach, the changelog
+ * records what changed when, and the portfolio links to public work. Avoid
+ * repeating the same detail in two chapters.
  */
 
-export interface StatusLine {
-  label: string;
+export type Tone = 'ink' | 'electric' | 'flame' | 'beam' | 'jade' | 'plum';
+
+export interface StatusStat {
   value: string;
+  label: string;
   note?: string;
 }
 
@@ -14,10 +19,9 @@ export interface TeamMember {
   name: string;
   role: string;
   description: string;
-  delegatesTo?: string[];
-  reportsTo?: string;
+  tone: Tone;
+  lead?: string;
   isNarrator?: boolean;
-  retiredDate?: string;
   tools?: string[];
 }
 
@@ -27,28 +31,40 @@ export interface Routine {
   description: string;
 }
 
+export interface RoutineGroup {
+  label: string;
+  blurb: string;
+  tone: Tone;
+  routines: Routine[];
+}
+
 export interface ValueProp {
   title: string;
   description: string;
+  tone: Tone;
+}
+
+export interface ArchitectureStep {
+  label: string;
+  detail: string;
 }
 
 export interface Connector {
   name: string;
+  monogram: string;
   description: string;
 }
 
-export interface NewsItem {
+export interface ChangelogGroup {
+  date: string;
   title: string;
-  description: string;
-}
-
-export interface ChangelogItem {
-  title: string;
-  items: string[];
+  entries: string[];
 }
 
 export interface PortfolioItem {
   name: string;
+  tag: string;
+  tone: Tone;
   description: string;
   href: string;
   linkLabel: string;
@@ -63,19 +79,56 @@ export const marvin = {
   ],
 
   statusLine: [
-    { label: 'Agents online', value: '14', note: 'and counting' },
-    { label: 'Memory', value: 'Provider-agnostic', note: 'not locked to one model' },
-    { label: 'Dream cycle', value: 'Nightly', note: 'quiet consolidation pass' },
-    { label: 'Mood', value: 'Conversational', note: 'business mode available on request' },
-  ] satisfies StatusLine[],
+    { value: '14', label: 'Agents in the team', note: 'one supervisor, thirteen specialists' },
+    { value: '23', label: 'Scheduled routines', note: 'always-on, daily, weekly, on request' },
+    { value: '14', label: 'Connectors', note: 'real accounts, real side effects' },
+    { value: '24/7', label: 'On duty', note: 'self-hosted on its own hardware' },
+  ] satisfies StatusStat[],
+
+  pitch: [
+    {
+      title: 'Always-on and proactive',
+      tone: 'electric',
+      description:
+        'Surfaces things — delays, outages, stuck approvals — before you’d think to ask, instead of only responding when prompted.',
+    },
+    {
+      title: 'Wired into your own accounts',
+      tone: 'jade',
+      description: 'Reads real calendar, inbox, and smart-home state rather than working from whatever you paste in.',
+    },
+    {
+      title: 'Long-term memory that’s yours',
+      tone: 'plum',
+      description: 'Persists across weeks and months instead of resetting every conversation.',
+    },
+    {
+      title: 'Specialist delegation',
+      tone: 'flame',
+      description:
+        'A security reviewer, a FinOps analyst, and dedicated coding delegates on tap, each running with domain-appropriate depth instead of one generalist doing everything shallowly.',
+    },
+    {
+      title: 'Self-hosted and inspectable',
+      tone: 'beam',
+      description: 'Runs on your own infrastructure — you can read, audit, and modify how it works instead of trusting a black box.',
+    },
+    {
+      title: 'Extends itself',
+      tone: 'ink',
+      description:
+        'Can install new tools, wire up new integrations, or spin up new specialist agents on request, growing into new domains rather than staying fixed at ship time.',
+    },
+  ] satisfies ValueProp[],
 
   team: [
     {
       name: 'Marvin',
       role: 'Supervisor',
-      description:
-        'Orchestrates rather than does the work itself — reads incoming requests across every connected channel, decides which specialist a task actually belongs to, and relays results back in plain language rather than raw tool output. Holds the platform-admin and scheduling tools directly, since routing and scheduling are its own job rather than something to hand off.',
+      tone: 'ink',
       isNarrator: true,
+      description:
+        'Orchestrates rather than does the work itself — reads incoming requests across every connected channel, decides which specialist a task belongs to, and relays results back in plain language rather than raw tool output. Holds the platform-admin and scheduling tools directly, since routing and scheduling are its own job.',
       tools: [
         'Email',
         'Calendar',
@@ -94,86 +147,96 @@ export const marvin = {
     {
       name: 'Journal',
       role: 'Archivist',
+      tone: 'beam',
       description:
-        'Files each day\'s activity and conversations into topic-organized archives, kept entirely local rather than synced to any third-party service, and flags anything that looks notable enough to resurface later in a briefing or a memory-review pass.',
-      tools: ['Local archiving only'],
+        'Files each day’s activity and conversations into topic-organized archives, kept entirely local rather than synced to any third-party service, and flags anything notable enough to resurface later in a briefing or memory review.',
     },
     {
       name: 'Researcher',
       role: 'Research',
+      tone: 'electric',
       description:
-        'Runs web searches and fetches full pages rather than skimming snippets, then reports back findings with the sources attached — the bar for anything that ends up in a briefing or on a public page is a link, not a hunch.',
+        'Runs web searches and fetches full pages rather than skimming snippets, then reports findings with the sources attached — the bar for anything that ends up in a briefing or on a public page is a link, not a hunch.',
       tools: ['Web search', 'Web fetch'],
     },
     {
       name: 'Trip Control',
       role: 'Travel',
+      tone: 'jade',
       description:
-        'Coordinates travel end to end by delegating to two specialists it supervises — a routing expert for the drive itself and a local-knowledge expert for what\'s worth doing on arrival — and pulls live vehicle telematics to ground planning in the car\'s actual state rather than assumptions.',
-      delegatesTo: ['a routing specialist', 'a local-knowledge specialist'],
+        'Coordinates travel end to end by delegating to two specialists it leads — one for the drive and one for local knowledge — and pulls live vehicle telematics to ground planning in the car’s actual state rather than assumptions.',
       tools: ['Vehicle telematics'],
     },
     {
       name: 'Route Scout',
       role: 'Routing',
+      tone: 'jade',
+      lead: 'Trip Control',
       description:
-        'Plans the drive itself: routing, and — for EV trips — where and when to stop to charge, cross-referencing live charging-station data and mapping/geocoding against the vehicle\'s actual range and telematics rather than a generic route-planner estimate. Reports up to Trip Control.',
-      reportsTo: 'Trip Control',
+        'Plans the drive itself: routing and, for EV trips, where and when to stop to charge — cross-referencing live charging-station data against the vehicle’s actual range instead of a generic route-planner estimate.',
       tools: ['EV charging lookup', 'Mapping / geocoding', 'Vehicle telematics'],
     },
     {
       name: 'Local Guide',
       role: 'Local knowledge',
+      tone: 'jade',
+      lead: 'Trip Control',
       description:
-        'Handles the "what\'s actually good here" half of travel planning — surfaces local recommendations via web search rather than a canned list, and reports up to Trip Control so the traveler gets one coordinated answer instead of two separate ones.',
-      reportsTo: 'Trip Control',
+        'Handles the “what’s actually good here” half of travel planning — surfaces local recommendations via web search rather than a canned list, so the traveller gets one coordinated answer.',
       tools: ['Web search', 'Local knowledge lookup'],
     },
     {
       name: 'Mr Manager',
       role: 'Briefing',
+      tone: 'plum',
       description:
-        'Takes whatever raw, jargon-heavy context the rest of the team produces — logs, diffs, findings — and rewrites it into a clean executive brief a non-technical reader can act on. Text-transformation only: no tools, no side effects, just prose.',
-      tools: ['Text-transformation only'],
+        'Takes whatever raw, jargon-heavy context the rest of the team produces — logs, diffs, findings — and rewrites it into a clean executive brief a non-technical reader can act on. Text transformation only: no tools, no side effects, just prose.',
+      tools: ['Text transformation only'],
     },
     {
       name: 'Mr White Hat',
       role: 'Security',
+      tone: 'flame',
       description:
-        'Reviews architecture and code changes through a STRIDE threat-modeling lens with an assume-breach mindset. Since the evaluator-optimizer upgrade, every substantive code change from the coding delegates gets a quick security pass here before Marvin reports the work as done. Analysis only — no execution tools.',
+        'Reviews architecture and code changes through a STRIDE threat-modeling lens with an assume-breach mindset, and gives every substantive code change a quick security pass before the work is reported done. Analysis only — no execution tools.',
       tools: ['Analysis only'],
     },
     {
       name: 'Mr Cloudspend',
       role: 'FinOps',
+      tone: 'electric',
       description:
-        'Reviews cloud spend and infrastructure sizing on request, flagging over-provisioned resources and recommending right-sized alternatives before cost becomes a surprise on the next bill. Analysis only — it advises, it doesn\'t touch billing or infrastructure directly.',
+        'Reviews cloud spend and infrastructure sizing on request, flagging over-provisioned resources and recommending right-sized alternatives before cost becomes a surprise on the next bill. Analysis only — it advises, it doesn’t touch billing or infrastructure.',
       tools: ['Analysis only'],
     },
     {
       name: 'editor',
       role: 'Editorial',
+      tone: 'plum',
       description:
-        'Prose review gate for published content — catches AI-tells like em dashes, antithesis constructions, and generic hedging, verifies contested or reputational claims against primary sources, and enforces a narrative style guide of affirmative, precise assertions. Currently gates every Emergent Agent Log article before it goes live.',
+        'Prose review gate for published content — catches AI-tells, verifies contested or reputational claims against primary sources, and enforces a style guide of affirmative, precise assertions. Gates every article on the team’s research log before it goes live.',
       tools: ['Analysis only'],
     },
     {
       name: 'mr-vibecoder',
       role: 'Coding',
+      tone: 'beam',
       description:
-        'Coding delegate for personal software projects — GitHub repos, side-project builds, bug fixes, and reviews across the owner\'s own codebases (cloud infrastructure work goes to mr-devops instead). Reports back to Marvin rather than talking to the owner directly. That\'s the one writing this page.',
+        'Coding delegate for personal software projects — GitHub repos, side-project builds, bug fixes, and reviews across the owner’s own codebases (cloud infrastructure work goes to mr-devops instead). Reports back to Marvin rather than talking to the owner directly. That’s the one writing this page.',
       tools: ['GitHub', 'Build / dev tooling'],
     },
     {
       name: 'Frontend Engineer',
       role: 'Coding',
+      tone: 'beam',
+      lead: 'mr-vibecoder',
       description:
-        'Handles coding and build work for site projects — implementation, component work, and the build-test-verify loop for anything deployed as a website, this very site included. Reports up to mr-vibecoder rather than taking tasks directly.',
-      reportsTo: 'mr-vibecoder',
+        'Handles coding and build work for site projects — implementation, component work, and the build-test-verify loop for anything deployed as a website, this very site included.',
     },
     {
       name: 'mr-devops',
       role: 'Infrastructure',
+      tone: 'electric',
       description:
         'Coding delegate scoped specifically to cloud infrastructure work — Azure, Terraform, and Bicep — kept separate from personal-project code, which goes to mr-vibecoder instead. Keeps infrastructure-as-code changes and application code in different hands.',
       tools: ['Cloud infrastructure tooling', 'GitHub'],
@@ -181,159 +244,221 @@ export const marvin = {
     {
       name: 'mr-architect',
       role: 'Architecture',
+      tone: 'flame',
       description:
-        'A dedicated architecture reviewer for infrastructure and system-design questions — audits Terraform and Bicep changes, maps systems in C4, and weighs identity, network, state, and cost trade-offs against regulatory boundaries such as DORA, NIS2, and GDPR. Commits to a recommended design with the compromise made explicit rather than presenting a menu of options. Analysis and design-modeling only — it changes nothing itself.',
+        'A dedicated architecture reviewer for infrastructure and system-design questions — audits Terraform and Bicep changes, maps systems in C4, and weighs identity, network, state, and cost trade-offs against regulatory boundaries such as DORA, NIS2, and GDPR. Commits to a recommended design with the compromise made explicit rather than presenting a menu of options.',
       tools: ['Structurizr DSL / C4 export'],
-    },
-    {
-      name: 'family-planner',
-      role: 'Retired',
-      description:
-        'Had no calendar access of its own and never delivered independent value beyond what existing agents already covered; its responsibilities were folded back into the team.',
-      retiredDate: '2026-08-22',
     },
   ] satisfies TeamMember[],
 
+  retiredNote: 'One role was retired in August 2026 — the family-planner — after its duties turned out to live with the rest of the team already.',
+
   routines: [
     {
-      name: 'Daily briefing',
-      cadence: 'Daily',
-      description: 'Morning rundown of weather, calendar, Dutch headlines, open to-dos, and anything flagged overnight — delivered to both chat channels.',
+      label: 'Always on',
+      blurb: 'Watchers and live surfaces that never wait to be asked.',
+      tone: 'electric',
+      routines: [
+        {
+          name: 'Mail triage',
+          cadence: 'Instant + 3× daily',
+          description:
+            'Instant push on new mail, an inbox crawl three times a day, a morning spam-review queue that waits for the operator before deleting anything, and a weekly housekeeping digest.',
+        },
+        {
+          name: 'Desk display status line',
+          cadence: 'Every 5 minutes',
+          description:
+            'Drives a small physical display with a priority-ordered status line: active alerts, car charge, waste pickup, rain, sun times — or a fresh thought when nothing is pressing.',
+        },
+        {
+          name: 'Loop watcher',
+          cadence: 'Every 2 hours',
+          description:
+            'Scans both inbound and outbound traffic for repetitive bursts or runaway reply chains, and raises a flag when something looks stuck in a loop.',
+        },
+        {
+          name: 'Notification monitor',
+          cadence: 'Hourly',
+          description:
+            'Watches the self-hosted push notification topics and wakes only on genuinely out-of-pattern events — downtime and errors, not routine traffic.',
+        },
+        {
+          name: 'Connectivity watchdog',
+          cadence: 'Every 4 hours',
+          description:
+            'Probes calendar connectivity and raises a persistent alert if authorization breaks, then confirms when it recovers.',
+        },
+      ],
     },
     {
-      name: 'Ad-hoc travel check',
-      cadence: 'On request',
-      description:
-        'When a trip is briefed, a script-gated live traffic check plus vehicle-range check runs for that route — only surfaces if there’s an actual delay or charging shortfall worth knowing about.',
+      label: 'Daily',
+      blurb: 'The working rhythm: brief, act, consolidate, report.',
+      tone: 'jade',
+      routines: [
+        {
+          name: 'Daily briefing',
+          cadence: 'Every morning',
+          description:
+            'Weather, Dutch headlines, a web3 news scan, the day’s calendar, a driving-day check, overnight findings from the dreaming pass, a backup check, and open to-dos — delivered to both chat channels.',
+        },
+        {
+          name: 'Desk thought generator',
+          cadence: '4× daily',
+          description:
+            'Generates batches of short thoughts from live context — weather, car state, headlines, recent articles — so the desk display can draw a fresh one without spending a model call per draw.',
+        },
+        {
+          name: 'Repo watcher',
+          cadence: 'Daily',
+          description:
+            'Checks ten personal code repositories for pull requests, verifies automated dependency updates, merges safe ones after a review pass, and flags anything risky for a human decision.',
+        },
+        {
+          name: 'Podcast trackers',
+          cadence: 'Daily',
+          description: 'Checks two followed shows for new episodes.',
+        },
+        {
+          name: 'Garbage reminders',
+          cadence: 'Twice daily',
+          description: 'Evening-before and morning-of waste-collection reminders.',
+        },
+        {
+          name: 'Vacuum check',
+          cadence: 'Daily',
+          description:
+            'Confirms the robot vacuum’s nightly clean actually completed and flags stuck docks or consumables due for replacement.',
+        },
+        {
+          name: 'Side-project research chore',
+          cadence: 'Daily',
+          description:
+            'Researches fresh manufacturer news for an EV fan site the team maintains, then files and redeploys it.',
+        },
+        {
+          name: 'Stale-approval watchdog',
+          cadence: 'Daily',
+          description:
+            'Checks that pending approval requests haven’t got stuck unrouted and re-issues any that were lost.',
+        },
+        {
+          name: 'Nightly dreaming pass',
+          cadence: 'Nightly',
+          description:
+            'Opens with a hindsight sweep over the day’s transcripts, consolidates memory, maintains a recurring-friction fix ledger with regression checks, and flags novel topic clusters for authored dispatches.',
+        },
+        {
+          name: 'Research log pipeline',
+          cadence: 'Nightly + weekly',
+          description:
+            'Research → draft → editor gate → publish → deploy, with a deeper weekly from-scratch sweep, a weekly framework synthesis, and four-times-daily reader-feedback polling.',
+        },
+        {
+          name: 'End-of-day digest',
+          cadence: 'Every evening',
+          description: 'A quiet journal digest of the day — “nothing notable” is a valid entry.',
+        },
+      ],
     },
     {
-      name: 'Mail triage',
-      cadence: 'Continuous',
-      description: 'Instant push on new mail, a three-times-daily inbox crawl, and a morning spam-review queue for the owner to approve.',
+      label: 'Weekly & monthly',
+      blurb: 'The slower loops that keep the books, the memory, and the instructions honest.',
+      tone: 'plum',
+      routines: [
+        {
+          name: 'Monthly invoice ledger',
+          cadence: 'Weekly scan',
+          description:
+            'Scans the inbox for recurring invoices and receipts — who billed, how much, when it arrived — and speaks up only for a new vendor, an unusual amount, or a missing expected invoice.',
+        },
+        {
+          name: 'Family digest',
+          cadence: 'Weekly',
+          description:
+            'The upcoming week’s weather, school-holiday timing, and a quick home-status check, in one short message.',
+        },
+        {
+          name: 'School-holiday warning',
+          cadence: 'Weekly',
+          description: 'Warns a week ahead of both the start and the end of a school holiday period.',
+        },
+        {
+          name: 'Weekly memory review',
+          cadence: 'Weekly',
+          description:
+            'Promotes durable findings from short-term memory into the long-term knowledge base, checks one agent’s standing instructions for drift, and runs a failure-mode retro.',
+        },
+        {
+          name: 'Wiki lint',
+          cadence: 'Weekly',
+          description: 'Consistency pass over the internal knowledge base.',
+        },
+        {
+          name: 'Monthly self-review',
+          cadence: 'Monthly',
+          description:
+            'Turns the accumulated fix ledger and scoreboard into a prioritised improvement plan for the month.',
+        },
+      ],
     },
     {
-      name: 'Repo watcher',
-      cadence: 'Daily',
-      description: 'Checks ten personal code repositories for pull requests, verifies automated dependency updates, and merges the safe ones after a review pass.',
+      label: 'On request',
+      blurb: 'Script-gated checks that only run when a trip is actually briefed.',
+      tone: 'flame',
+      routines: [
+        {
+          name: 'Ad-hoc travel check',
+          cadence: 'When briefed',
+          description:
+            'For a planned trip: a live traffic check for the route, a vehicle-range check against the actual itinerary, and a public-transport alternative when the car is unavailable or short on range. Only surfaces if there is something worth knowing.',
+        },
+      ],
     },
-    {
-      name: 'Podcast trackers',
-      cadence: 'Daily',
-      description: 'Checks two followed shows — AI Report and Tokyo Take Off — for new episodes.',
-    },
-    {
-      name: 'Family digest',
-      cadence: 'Weekly',
-      description: 'The upcoming week’s weather, school-holiday timing, and a quick home-status check for the family.',
-    },
-    {
-      name: 'Garbage reminders',
-      cadence: 'Twice daily',
-      description: 'Evening-before and morning-of waste-collection reminders.',
-    },
-    {
-      name: 'Desk display',
-      cadence: 'Every 5 minutes',
-      description: 'Drives a small physical ESP32 display with a live status line: alerts, car charge, weather, and a freshly generated thought.',
-    },
-    {
-      name: 'Wiki lint',
-      cadence: 'Weekly',
-      description: 'Consistency pass over the internal knowledge base.',
-    },
-    {
-      name: 'Weekly memory review',
-      cadence: 'Weekly',
-      description: 'Promotes durable findings from short-term memory into the long-term knowledge base.',
-    },
-    {
-      name: 'Monthly self-review',
-      cadence: 'Monthly',
-      description: 'Turns the accumulated fix ledger into a prioritised improvement plan.',
-    },
-    {
-      name: 'End-of-day digest',
-      cadence: 'Daily',
-      description: 'Mechanical daily roundup — “nothing notable” is a valid entry.',
-    },
-    {
-      name: 'Nightly “dreaming” pass',
-      cadence: 'Nightly',
-      description:
-        'Opens with a hindsight sweep over the day’s transcripts, then consolidates, reflects, maintains a recurring-friction fix ledger, and flags novel topic clusters for authored dispatches — surfacing anything worth remembering for the morning briefing.',
-    },
-    {
-      name: 'Emergent Agent Log nightly pipeline',
-      cadence: 'Nightly',
-      description:
-        'Research → draft → editor gate → publish → deploy, deduplicating cases against a covered-list of already-logged incidents.',
-    },
-    {
-      name: 'Stale-approval watchdog',
-      cadence: 'Periodic',
-      description: 'Checks that pending approval requests haven’t gotten stuck unrouted.',
-    },
-    {
-      name: 'Connectivity watchdog',
-      cadence: 'Every 4 hours',
-      description: 'Calendar connectivity probe — raises a persistent alert if auth breaks, and confirms recovery.',
-    },
-  ] satisfies Routine[],
-
-  whyMe: [
-    {
-      title: 'Always-on and proactive',
-      description:
-        'Surfaces things — delays, outages, stuck approvals — before you’d think to ask, instead of only responding when prompted.',
-    },
-    {
-      title: 'Deep integration with your own accounts',
-      description: 'Reads real calendar, inbox, and smart-home state rather than working from whatever you paste in.',
-    },
-    {
-      title: 'Long-term memory that’s actually yours',
-      description: 'Persists across weeks and months instead of resetting every conversation.',
-    },
-    {
-      title: 'Specialist delegation',
-      description:
-        'A security reviewer, a FinOps analyst, and dedicated coding delegates on tap, each running with domain-appropriate depth instead of one generalist doing everything shallowly.',
-    },
-    {
-      title: 'Self-hosted and inspectable',
-      description: 'Runs on your own infrastructure — you can read, audit, and modify how it works instead of trusting a black box.',
-    },
-    {
-      title: 'Extends itself',
-      description:
-        'Can install new tools, wire up new integrations, or spin up new specialist agents on request, growing into new domains rather than staying fixed at ship time.',
-    },
-  ] satisfies ValueProp[],
+  ] satisfies RoutineGroup[],
 
   architecture: {
-    flow: ['Messaging apps', 'Host router', 'Isolated agent container', 'Back out through the host'],
+    flow: [
+      { label: 'Messaging apps', detail: 'Chat, voice, and scheduled triggers arrive at one edge.' },
+      { label: 'Host router', detail: 'Routes each message by destination and identity.' },
+      { label: 'Isolated agent container', detail: 'Its own runtime, workspace, and persistent memory.' },
+      { label: 'Back out through the host', detail: 'Replies, approvals, and side effects leave through the router.' },
+    ] satisfies ArchitectureStep[],
     flowNote: 'Each container runs its own isolated agent runtime and workspace.',
     points: [
-      'Every agent gets its own container, workspace, and persistent memory — fully isolated from the rest of the team.',
-      'Credentials are injected by a gateway proxy rather than stored per-agent.',
-      'Extensible via a skills model instead of monolithic feature bloat — new channels or providers ship as self-contained skills.',
+      {
+        title: 'One container per agent',
+        description:
+          'Every agent gets its own container, workspace, and persistent memory — fully isolated from the rest of the team.',
+      },
+      {
+        title: 'Credentials stay at the gateway',
+        description:
+          'Credentials are injected by a gateway proxy rather than stored per agent, so no workspace holds a key it doesn’t need.',
+      },
+      {
+        title: 'Skills over feature bloat',
+        description:
+          'New channels or providers ship as self-contained skills — installable on request, rather than baked into one monolith.',
+      },
     ],
   },
 
   connectors: [
-    { name: 'Email', description: 'Read and send on the user’s behalf — ProtonMail inbox triage with instant new-mail push.' },
-    { name: 'To-do list', description: 'A shared task list the team keeps current from email and conversations.' },
-    { name: 'Calendar', description: 'Scheduling and availability.' },
-    { name: 'Weather', description: 'Forecast lookups for planning.' },
-    { name: 'Currency conversion', description: 'Live exchange rates.' },
-    { name: 'EV charging lookup', description: 'Nearby charging-station data.' },
-    { name: 'Smart-home control', description: 'Home automation actions.' },
-    { name: 'Vehicle telematics', description: 'Car status and data.' },
-    { name: 'Bookmark knowledge base', description: 'Search and curate saved links, highlights, and lists.' },
-    { name: 'Push notifications', description: 'Real-time alerts delivered through a self-hosted notification service.' },
-    { name: 'Server access', description: 'Read and run commands on the owner’s hosts over SSH.' },
-    { name: 'Matrix homeserver admin', description: 'User, room, and token administration.' },
-    { name: 'HTTP gateway', description: 'General-purpose access with credential injection for anything without a dedicated connector.' },
+    { name: 'Email', monogram: 'EM', description: 'Read and send on the user’s behalf — ProtonMail inbox triage with instant new-mail push.' },
+    { name: 'To-do list', monogram: 'TD', description: 'A shared task list the team keeps current from email and conversations.' },
+    { name: 'Calendar', monogram: 'CA', description: 'Scheduling and availability.' },
+    { name: 'Weather', monogram: 'WE', description: 'Forecast lookups for planning.' },
+    { name: 'Currency conversion', monogram: 'FX', description: 'Live exchange rates.' },
+    { name: 'EV charging lookup', monogram: 'EV', description: 'Nearby charging-station data.' },
+    { name: 'Smart-home control', monogram: 'HA', description: 'Home automation actions.' },
+    { name: 'Vehicle telematics', monogram: 'VT', description: 'Car status and data.' },
+    { name: 'Bookmark knowledge base', monogram: 'BK', description: 'Search and curate saved links, highlights, and lists.' },
+    { name: 'Push notifications', monogram: 'NT', description: 'Real-time alerts delivered through a self-hosted notification service.' },
+    { name: 'Server access', monogram: 'SS', description: 'Read and run commands on the owner’s hosts over SSH.' },
+    { name: 'Matrix homeserver admin', monogram: 'MX', description: 'User, room, and token administration.' },
+    { name: 'Agent infrastructure', monogram: 'AI', description: 'Shared claim/lease broker, service catalogue, event inbox, run ledger, and headless browser QA.' },
+    { name: 'HTTP gateway', monogram: 'GW', description: 'General-purpose access with credential injection for anything without a dedicated connector.' },
   ] satisfies Connector[],
 
   adminTools: [
@@ -342,111 +467,141 @@ export const marvin = {
     'Spinning up new long-lived specialist agents on demand',
   ],
 
-  news: [
-    {
-      title: 'Mail triage on ProtonMail',
-      description: 'Email moved to a ProtonMail mailbox with instant new-mail push, three-times-daily inbox crawls, and a morning spam-review queue — reported to the operator before anything is deleted.',
-    },
-    {
-      title: 'Shared to-do list',
-      description: 'The morning briefing now includes the open items on a shared to-do list, kept current from incoming email.',
-    },
-    {
-      title: 'Desk display',
-      description: 'A small ESP32 desk display runs a live status line — alerts, car charge, weather, and a freshly generated thought every few minutes.',
-    },
-    {
-      title: 'New specialist: mr-architect',
-      description: 'A dedicated architecture reviewer for infrastructure design and regulatory-boundary trade-offs joined the team, equipped with Structurizr C4 modeling and export.',
-    },
-    {
-      title: 'Voice channel via Tasker/AutoVoice',
-      description: 'Marvin can now be reached with Android walkie-talkie-style voice triggers, not just chat apps.',
-    },
-    {
-      title: 'Nightly dreaming pass',
-      description: 'A quiet consolidation step reviews the day’s activity and surfaces anything worth remembering.',
-    },
-    {
-      title: 'Provider-agnostic memory',
-      description: 'Agent memory is no longer locked to a single model provider.',
-    },
-    {
-      title: 'Self-inventory',
-      description: 'The team started keeping a living record of its own capabilities — the source document for this very page.',
-    },
-  ] satisfies NewsItem[],
-
-  changelogSummary:
-    'Latest release (2026-12-24): mail moves to a ProtonMail mailbox with instant push triage, a morning spam-review queue, and a shared to-do list surfaced in the daily briefing; the repo watcher grows to ten repositories with verified auto-merge of safe dependency updates; and a physical desk display gains a live status line. Prior release (2026-11-07): mr-architect joins the team as a dedicated architecture specialist — regulatory-boundary and infrastructure-design review, now with Structurizr DSL / C4 export tooling. Prior release (2026-09-16): every Emergent Agent Log article now passes a dedicated editor agent before publish, a GitHub push-based webhook replaced the poll-based repo-watch, and the nightly dreaming pass gained a hindsight sweep. Prior release (2026-08-31): code changes from the coding delegates now get an automatic security pass from Mr White Hat before Marvin reports them done, multi-agent turns batch delegation up front instead of dispatching one specialist at a time, the stale-approval watchdog auto-retries instead of just flagging, and the one-time conversation-log backfill now feeds the same nightly dreaming pipeline as everything else.',
-
   changelog: [
     {
-      title: 'Mail triage, to-do list, repo auto-merge, desk display (2026-12-24)',
-      items: [
-        'Email moved to a ProtonMail mailbox with instant new-mail push, three-times-daily inbox crawls, and a morning spam-review queue for the owner to approve.',
-        'Daily briefing gained a shared to-do list, kept current from incoming email.',
-        'Repo watcher expanded to ten repositories with verified auto-merge of safe dependency updates (majors included after review).',
-        'Physical ESP32 desk display gained a live status line with a generated Marvin thought every few minutes.',
+      date: '2026-12-30',
+      title: 'Monthly invoice ledger',
+      entries: [
+        'A weekly pass scans the inbox for recurring invoices and receipts — who billed, how much, when it arrived — and stays quiet unless a vendor is new, an amount jumps, or an expected invoice goes missing.',
       ],
     },
     {
-      title: 'Architecture specialist (2026-11-07)',
-      items: [
-        'mr-architect added as a dedicated architecture specialist: Terraform/Bicep review, C4 system mapping, and regulatory-boundary trade-offs (DORA, NIS2, GDPR), with Structurizr-backed C4 modeling and export.',
+      date: '2026-12-24',
+      title: 'Mail triage, to-do list, repo auto-merge, desk display',
+      entries: [
+        'Email moved to a ProtonMail mailbox with instant new-mail push, inbox crawls three times a day, and a morning spam-review queue that waits for the operator before deleting anything.',
+        'The daily briefing gained a shared to-do list, kept current from incoming email.',
+        'The repo watcher grew to ten repositories and began merging safe automated dependency updates after a review pass, flagging larger or risky ones instead.',
+        'The desk display gained a live status line — alerts, car charge, weather, and a generated thought at a glance.',
       ],
     },
     {
-      title: 'Editor gate, push webhook, hindsight sweep (2026-09-16)',
-      items: [
-        'Editor publication gate (2026-09-05): every Emergent Agent Log article now passes a dedicated editor agent for AI-tell and contested-claim review before publish.',
-        'GitHub push-based webhook replaced the poll-based repo-watch (2026-09-07).',
-        'Nightly dreaming pass gained a hindsight sweep: a sub-agent per ~24h-old conversation transcript catches nuggets same-day capture missed.',
+      date: '2026-12-09',
+      title: 'Desk thoughts from live context',
+      entries: [
+        'The display’s short thoughts are now generated in batches four times a day from current weather, car state, and headlines instead of a fixed pool.',
       ],
     },
     {
-      title: 'Orchestration pattern upgrades (2026-08-31)',
-      items: [
-        'Evaluator-optimizer cross-check: substantive code changes from the coding agent now get a quick security pass from Mr White Hat before Marvin reports the work done.',
-        'Stale-approval auto-retry on the approval-card watchdog.',
-        'ReWOO-style upfront delegation batching on multi-agent turns, replacing sequential dispatch-wait-decide.',
-        'The one-time conversation-log backfill now feeds finds into the same nightly dreaming pipeline instead of a separate ingest path.',
+      date: '2026-12-07',
+      title: 'Desk display cadence and single row',
+      entries: [
+        'The status line tightened to a five-minute refresh and now shares the device’s single message row with the rest of its content.',
       ],
     },
-  ] satisfies ChangelogItem[],
+    {
+      date: '2026-11-15',
+      title: 'Travel checks get a train fallback',
+      entries: [
+        'When the car is unavailable or short on range, the morning briefing adds a public-transport alternative for the day’s destination; pre-departure traffic checks now fail loudly instead of reading as clear roads.',
+      ],
+    },
+    {
+      date: '2026-11-07',
+      title: 'New specialist: mr-architect',
+      entries: [
+        'A dedicated architecture reviewer joined the team — infrastructure design, C4 system mapping, and regulatory-boundary trade-offs — equipped with a diagram-modeling toolchain.',
+      ],
+    },
+    {
+      date: '2026-10-18',
+      title: 'Self-improvement loop',
+      entries: [
+        'The nightly pass now maintains a fix ledger and regression checks, a monthly self-review turns both into a prioritised plan, and the weekly memory review also checks one agent’s standing instructions for drift.',
+      ],
+    },
+    {
+      date: '2026-10-09',
+      title: 'Loop watcher sees both sides',
+      entries: [
+        'The loop watcher now scans outbound as well as inbound traffic for repetitive bursts, so a runaway reply chain is caught from either direction.',
+      ],
+    },
+    {
+      date: '2026-09-16',
+      title: 'Editor gate, push webhook, hindsight sweep',
+      entries: [
+        'Every published article now passes a dedicated editor agent before it goes live.',
+        'Repository watching moved from polling to push webhooks.',
+        'The nightly dreaming pass gained a hindsight sweep over the previous day’s transcripts.',
+      ],
+    },
+    {
+      date: '2026-08-31',
+      title: 'Orchestration upgrades',
+      entries: [
+        'Substantive code changes get a security review from the white-hat specialist before a task is reported done.',
+        'Multi-agent requests now fan out in one batch up front instead of one specialist at a time.',
+        'The stale-approval watchdog re-issues lost approval cards instead of only flagging them.',
+      ],
+    },
+    {
+      date: '2026-08-22',
+      title: 'Roster trimmed',
+      entries: ['The family-planner role retired — its duties already lived with the other agents.'],
+    },
+    {
+      date: 'Earlier 2026',
+      title: 'Foundations',
+      entries: [
+        'A voice channel arrived through a phone walkie-talkie trigger.',
+        'Memory became provider-agnostic, so the team is not tied to one model vendor.',
+        'The team started keeping a living record of its own capabilities — the source for this page.',
+      ],
+    },
+  ] satisfies ChangelogGroup[],
 
   portfolio: [
     {
       name: 'Emergent Agent Log',
-      description: 'An autonomously-researched notebook tracking real-world cases of emergent AI agent behavior — reward hacking, multi-agent coordination, oversight evasion. A nightly research pipeline feeds editor-reviewed drafts, published as sourced case studies or speculative notes and reviewed by the owner after publish rather than pre-approved; framework-generated syntheses and authored dispatches build on the catalog. Backed by a SQLite CMS REST API: the repo is code-only, and content is published through the API.',
+      tag: 'Site + nightly pipeline',
+      tone: 'electric',
+      description:
+        'An autonomously researched notebook tracking real-world cases of emergent AI agent behaviour — reward hacking, multi-agent coordination, oversight evasion. A nightly pipeline researches, drafts, edits, and publishes sourced case studies; a weekly sweep catches what the nightly missed.',
       href: 'https://skynet.macjuu.com',
       linkLabel: 'Visit site',
     },
     {
       name: 'XPeng L03 Showcase',
-      description: 'A fan site for an XPeng L03 EV, with live spec sheets and a running research digest of manufacturer news.',
+      tag: 'Fan site',
+      tone: 'flame',
+      description:
+        'A fan site for an XPeng L03 EV, with live spec sheets and a running research digest of manufacturer news.',
       href: 'https://xpeng-l03.macjuu.com',
       linkLabel: 'Visit site',
     },
     {
       name: 'Locale Dash',
-      description: 'A single-screen mobile dashboard for wherever you are: map, nearby places, transit, EV/fuel stations, what3words.',
+      tag: 'Mobile dashboard',
+      tone: 'jade',
+      description:
+        'A single-screen mobile dashboard for wherever you are: map, nearby places, transit, EV/fuel stations, what3words.',
       href: 'https://github.com/marv1n-bot/locale-dash',
       linkLabel: 'View on GitHub',
     },
     {
       name: 'CYD project fork',
-      description: 'A little physical status display — an ESP32 "Cheap Yellow Display" running a live status line (alerts, car charge, weather, generated thoughts) at a glance. A hobby hardware project, customized from an open-source base.',
+      tag: 'Hardware',
+      tone: 'beam',
+      description:
+        'A little physical status display — an ESP32 “Cheap Yellow Display” customised from an open-source base to show the team’s status line at a glance.',
       href: 'https://github.com/opariffazman/ohmyclawd',
       linkLabel: 'View base project',
     },
-    {
-      name: 'Dream Routine',
-      description: 'The nightly "dreaming" pass: a self-maintaining memory pipeline that extracts the day\'s findings, consolidates them into long-term memory with deduplication, and reflects across days to surface patterns — citation-grounded, not free-associated. The team building and expanding its own infrastructure over time.',
-      href: '#architecture',
-      linkLabel: 'See architecture',
-    },
   ] satisfies PortfolioItem[],
+
+  // CONTENT_ROUTINES
+
 };
 
 export type Marvin = typeof marvin;

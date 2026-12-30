@@ -1,69 +1,128 @@
 import type { TeamMember } from '@/content/team';
 
-export function TeamRoster({ team }: { team: TeamMember[] }) {
+import { SectionHeader } from './SectionHeader';
+import { tones } from './tones';
+
+function MemberCard({ member, compact = false }: { member: TeamMember; compact?: boolean }) {
+  const tone = tones[member.tone];
   return (
-    <section id="team" className="border-t border-line px-6 py-16 sm:px-10 lg:px-16">
-      <p className="font-display text-xs uppercase tracking-[0.4em] text-accent">The roster</p>
-      <h2 className="mt-3 font-display text-2xl font-medium sm:text-3xl">Capabilities</h2>
-      <p className="mt-2 max-w-xl text-fg-dim">
-        Marvin orchestrates rather than does the work — routes tasks to specialists and relays results back.
-      </p>
-
-      <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {team.map((member) => {
-          const isRetired = Boolean(member.retiredDate);
-          return (
-            <div
-              key={member.name}
-              className={`rounded-lg border p-5 ${
-                isRetired
-                  ? 'border-dashed border-fg-dim/25 bg-panel/40 opacity-60'
-                  : member.isNarrator
-                    ? 'border-accent-dim bg-accent-dim/10'
-                    : member.reportsTo
-                      ? 'border-line border-l-2 border-l-accent-dim bg-panel/70'
-                      : 'border-line bg-panel'
-              }`}
-            >
-              <div className="flex items-baseline justify-between gap-3">
-                <span className={`font-display text-base font-medium ${isRetired ? 'line-through decoration-fg-dim/40' : ''}`}>
-                  {member.name}
-                </span>
-                <span
-                  className={`font-display text-[10px] uppercase tracking-wide ${
-                    isRetired ? 'text-fg-dim/60' : 'text-accent'
-                  }`}
-                >
-                  {isRetired ? `Retired ${member.retiredDate}` : member.role}
-                </span>
-              </div>
-              {member.reportsTo && !isRetired && (
-                <p className="mt-1 text-[11px] uppercase tracking-wide text-fg-dim/60">
-                  Reports to {member.reportsTo}
-                </p>
-              )}
-              <p className="mt-2 text-sm text-fg-dim">{member.description}</p>
-              {member.delegatesTo && (
-                <p className="mt-2 text-xs text-fg-dim/70">Delegates to {member.delegatesTo.join(' and ')}.</p>
-              )}
-              {member.tools && !isRetired && (
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {member.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="rounded border border-line bg-void/40 px-2 py-0.5 text-[10px] uppercase tracking-wide text-fg-dim"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          );
-        })}
+    <article className={`rounded-lg border border-line bg-card ${compact ? 'p-4' : 'p-5 sm:p-6'}`}>
+      <div className="flex items-start justify-between gap-3">
+        <h3
+          className={`font-display font-bold tracking-tight text-ink ${compact ? 'text-base' : 'text-lg'}`}
+        >
+          {member.name}
+        </h3>
+        <span
+          className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] ${tone.softBg} ${tone.text}`}
+        >
+          {member.role}
+        </span>
       </div>
+      <p className={`mt-3 leading-relaxed text-ink-soft ${compact ? 'text-xs sm:text-sm' : 'text-sm'}`}>
+        {member.description}
+      </p>
+      {member.tools && (
+        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-3">
+          {member.tools.map((tool) => (
+            <span
+              key={tool}
+              className="rounded border border-ink/15 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-ink-faint"
+            >
+              {tool}
+            </span>
+          ))}
+        </div>
+      )}
+    </article>
+  );
+}
 
-      <p className="mt-6 text-xs text-fg-dim/50">Known integrations — not a guaranteed-complete list.</p>
+export function TeamRoster({ team, retiredNote }: { team: TeamMember[]; retiredNote: string }) {
+  const narrator = team.find((member) => member.isNarrator);
+  const others = team.filter((member) => !member.isNarrator);
+  const roots = others.filter((member) => !member.lead);
+
+  return (
+    <section id="team" className="border-t border-line">
+      <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:px-12 lg:py-28">
+        <SectionHeader
+          index="02"
+          eyebrow="The roster"
+          title="Capabilities"
+          lede="Marvin orchestrates rather than does the work — routes tasks to specialists and relays results back."
+          tone="flame"
+        />
+
+        {narrator && (
+          <div className="mb-6 rounded-lg bg-ink p-6 text-paper sm:p-8">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-md bg-paper font-display text-lg font-black text-ink">
+                  M
+                </span>
+                <div>
+                  <p className="font-display text-xl font-extrabold uppercase tracking-tight">
+                    {narrator.name}
+                  </p>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/60">
+                    {narrator.role} — orchestrator
+                  </p>
+                </div>
+              </div>
+              <span className="rounded-md border border-paper/25 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/70">
+                Holds platform admin &amp; scheduling
+              </span>
+            </div>
+            <p className="mt-5 max-w-4xl text-sm leading-relaxed text-paper/80 sm:text-base">
+              {narrator.description}
+            </p>
+            {narrator.tools && (
+              <div className="mt-6 flex flex-wrap gap-1.5 border-t border-paper/15 pt-5">
+                {narrator.tools.map((tool) => (
+                  <span
+                    key={tool}
+                    className="rounded border border-paper/20 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-paper/70"
+                  >
+                    {tool}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {roots.map((member) => {
+            const children = others
+              .filter((child) => child.lead === member.name)
+              .sort(
+                (a, b) =>
+                  team.findIndex((m) => m.name === a.name) - team.findIndex((m) => m.name === b.name),
+              );
+            return (
+              <div key={member.name} className="flex flex-col gap-3">
+                <MemberCard member={member} />
+                {children.map((child) => (
+                  <div
+                    key={child.name}
+                    className="ml-3 border-l-2 border-dashed border-ink/20 pl-4"
+                  >
+                    <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-faint">
+                      ↳ Reports to {member.name}
+                    </p>
+                    <MemberCard member={child} compact />
+                  </div>
+                ))}
+              </div>
+            );
+          })}
+        </div>
+
+        <p className="mt-8 max-w-2xl font-mono text-[11px] uppercase leading-relaxed tracking-[0.12em] text-ink-faint">
+          {retiredNote} Known integrations — not a guaranteed-complete list.
+        </p>
+      </div>
     </section>
   );
 }
