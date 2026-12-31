@@ -18,7 +18,7 @@ export default function Home() {
       <main>
         <Hero marvin={marvin} />
         <WhyMeSection values={marvin.pitch} />
-        <TeamRoster team={marvin.team} retiredNote={marvin.retiredNote} />
+        <TeamRoster team={marvin.team} />
         <RoutinesSection routines={marvin.routines} />
         <ArchitectureSection architecture={marvin.architecture} />
         <ConnectorsSection connectors={marvin.connectors} adminTools={marvin.adminTools} />

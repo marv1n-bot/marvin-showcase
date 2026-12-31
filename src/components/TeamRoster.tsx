@@ -38,7 +38,7 @@ function MemberCard({ member, compact = false }: { member: TeamMember; compact?:
   );
 }
 
-export function TeamRoster({ team, retiredNote }: { team: TeamMember[]; retiredNote: string }) {
+export function TeamRoster({ team }: { team: TeamMember[] }) {
   const narrator = team.find((member) => member.isNarrator);
   const others = team.filter((member) => !member.isNarrator);
   const hasChildren = (member: TeamMember) => others.some((child) => child.lead === member.name);
@@ -55,7 +55,7 @@ export function TeamRoster({ team, retiredNote }: { team: TeamMember[]; retiredN
           index="02"
           eyebrow="The roster"
           title="Capabilities"
-          lede="Marvin orchestrates rather than does the work — routes tasks to specialists and relays results back."
+          lede="Marvin orchestrates instead of doing the work — routes tasks to specialists and relays results back."
           tone="flame"
         />
 
@@ -125,7 +125,7 @@ export function TeamRoster({ team, retiredNote }: { team: TeamMember[]; retiredN
         </div>
 
         <p className="mt-8 max-w-2xl font-mono text-[11px] uppercase leading-relaxed tracking-[0.12em] text-ink-faint">
-          {retiredNote} Known integrations — not a guaranteed-complete list.
+          Known integrations — not a guaranteed-complete list.
         </p>
       </div>
     </section>

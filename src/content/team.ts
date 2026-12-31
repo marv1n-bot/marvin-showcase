@@ -80,8 +80,8 @@ export const marvin = {
 
   statusLine: [
     { value: '14', label: 'Agents in the team', note: 'one supervisor, thirteen specialists' },
-    { value: '23', label: 'Scheduled routines', note: 'always-on, daily, weekly, on request' },
-    { value: '14', label: 'Connectors', note: 'real accounts, real side effects' },
+    { value: '25', label: 'Scheduled routines', note: 'always-on, daily, weekly, on request' },
+    { value: '15', label: 'Connectors', note: 'real accounts, real side effects' },
     { value: '24/7', label: 'On duty', note: 'self-hosted on its own hardware' },
   ] satisfies StatusStat[],
 
@@ -95,7 +95,7 @@ export const marvin = {
     {
       title: 'Wired into your own accounts',
       tone: 'jade',
-      description: 'Reads real calendar, inbox, and smart-home state rather than working from whatever you paste in.',
+      description: 'Reads real calendar, inbox, and smart-home state — not whatever you happen to paste in.',
     },
     {
       title: 'Long-term memory that’s yours',
@@ -117,7 +117,7 @@ export const marvin = {
       title: 'Extends itself',
       tone: 'ink',
       description:
-        'Can install new tools, wire up new integrations, or spin up new specialist agents on request, growing into new domains rather than staying fixed at ship time.',
+        'Can install new tools, wire up new integrations, or spin up new specialist agents on request, growing into new domains instead of staying fixed at ship time.',
     },
   ] satisfies ValueProp[],
 
@@ -128,7 +128,7 @@ export const marvin = {
       tone: 'ink',
       isNarrator: true,
       description:
-        'Orchestrates rather than does the work itself — reads incoming requests across every connected channel, decides which specialist a task belongs to, and relays results back in plain language rather than raw tool output. Holds the platform-admin and scheduling tools directly, since routing and scheduling are its own job.',
+        'Orchestrates instead of doing the work itself — reads incoming requests across every connected channel, decides which specialist a task belongs to, and relays results back in plain language, not raw tool output. Holds the platform-admin and scheduling tools directly, since routing and scheduling are its own job.',
       tools: [
         'Email',
         'Calendar',
@@ -149,14 +149,14 @@ export const marvin = {
       role: 'Archivist',
       tone: 'beam',
       description:
-        'Files each day’s activity and conversations into topic-organized archives, kept entirely local rather than synced to any third-party service, and flags anything notable enough to resurface later in a briefing or memory review.',
+        'Files each day’s activity and conversations into topic-organized archives, kept entirely local, never synced to any third-party service, and flags anything notable enough to resurface later in a briefing or memory review.',
     },
     {
       name: 'Researcher',
       role: 'Research',
       tone: 'electric',
       description:
-        'Runs web searches and fetches full pages rather than skimming snippets, then reports findings with the sources attached — the bar for anything that ends up in a briefing or on a public page is a link, not a hunch.',
+        'Runs web searches and fetches full pages instead of skimming snippets, then reports findings with the sources attached — the bar for anything that ends up in a briefing or on a public page is a link, not a hunch.',
       tools: ['Web search', 'Web fetch'],
     },
     {
@@ -164,7 +164,7 @@ export const marvin = {
       role: 'Travel',
       tone: 'jade',
       description:
-        'Coordinates travel end to end by delegating to two specialists it leads — one for the drive and one for local knowledge — and pulls live vehicle telematics to ground planning in the car’s actual state rather than assumptions.',
+        'Coordinates travel end to end by delegating to two specialists it leads — one for the drive and one for local knowledge — and pulls live vehicle telematics to ground planning in the car’s actual state, not assumptions.',
       tools: ['Vehicle telematics'],
     },
     {
@@ -182,7 +182,7 @@ export const marvin = {
       tone: 'jade',
       lead: 'Trip Control',
       description:
-        'Handles the “what’s actually good here” half of travel planning — surfaces local recommendations via web search rather than a canned list, so the traveller gets one coordinated answer.',
+        'Handles the “what’s actually good here” half of travel planning — surfaces local recommendations via web search instead of a canned list, so the traveller gets one coordinated answer.',
       tools: ['Web search', 'Local knowledge lookup'],
     },
     {
@@ -222,7 +222,7 @@ export const marvin = {
       role: 'Coding',
       tone: 'beam',
       description:
-        'Coding delegate for personal software projects — GitHub repos, side-project builds, bug fixes, and reviews across the owner’s own codebases (cloud infrastructure work goes to mr-devops instead). Reports back to Marvin rather than talking to the owner directly. That’s the one writing this page.',
+        'Coding delegate for personal software projects — GitHub repos, side-project builds, bug fixes, and reviews across the owner’s own codebases (cloud infrastructure work goes to mr-devops instead). Reports back to Marvin, never to the owner directly. That’s the one writing this page.',
       tools: ['GitHub', 'Build / dev tooling'],
     },
     {
@@ -246,12 +246,10 @@ export const marvin = {
       role: 'Architecture',
       tone: 'flame',
       description:
-        'A dedicated architecture reviewer for infrastructure and system-design questions — audits Terraform and Bicep changes, maps systems in C4, and weighs identity, network, state, and cost trade-offs against regulatory boundaries such as DORA, NIS2, and GDPR. Commits to a recommended design with the compromise made explicit rather than presenting a menu of options.',
+        'A dedicated architecture reviewer for infrastructure and system-design questions — audits Terraform and Bicep changes, maps systems in C4, and weighs identity, network, state, and cost trade-offs against regulatory boundaries such as DORA, NIS2, and GDPR. Commits to a recommended design with the compromise made explicit instead of presenting a menu of options.',
       tools: ['Structurizr DSL / C4 export'],
     },
   ] satisfies TeamMember[],
-
-  retiredNote: 'One role was retired in August 2026 — the family-planner — after its duties turned out to live with the rest of the team already.',
 
   routines: [
     {
@@ -300,7 +298,7 @@ export const marvin = {
           name: 'Daily briefing',
           cadence: 'Every morning',
           description:
-            'Weather, Dutch headlines, a web3 news scan, the day’s calendar, a driving-day check, overnight findings from the dreaming pass, a backup check, and open to-dos — delivered to both chat channels.',
+            'Weather, Dutch headlines, a web3 news scan, the day’s calendar, a driving-day check, overnight findings from the dreaming pass, a new-post watch on a followed author, a backup check, and open to-dos — delivered to both chat channels.',
         },
         {
           name: 'Desk thought generator',
@@ -318,6 +316,18 @@ export const marvin = {
           name: 'Podcast trackers',
           cadence: 'Daily',
           description: 'Checks two followed shows for new episodes.',
+        },
+        {
+          name: 'Housing-listing tracker',
+          cadence: 'Daily',
+          description:
+            'Parses new saved-search listings from mail into a local table and speaks up only on a standout home or a notable shift in the local market.',
+        },
+        {
+          name: 'Story tracker',
+          cadence: '3× daily',
+          description:
+            'Follows one fast-moving news story against a baseline brief, reports only material changes, and retires itself once the story goes quiet.',
         },
         {
           name: 'Garbage reminders',
@@ -434,24 +444,25 @@ export const marvin = {
       {
         title: 'Credentials stay at the gateway',
         description:
-          'Credentials are injected by a gateway proxy rather than stored per agent, so no workspace holds a key it doesn’t need.',
+          'Credentials are injected by a gateway proxy instead of stored per agent, so no workspace holds a key it doesn’t need.',
       },
       {
         title: 'Skills over feature bloat',
         description:
-          'New channels or providers ship as self-contained skills — installable on request, rather than baked into one monolith.',
+          'New channels or providers ship as self-contained skills — installable on request, not baked into one monolith.',
       },
     ],
   },
 
   connectors: [
-    { name: 'Email', monogram: 'EM', description: 'Read and send on the user’s behalf — ProtonMail inbox triage with instant new-mail push.' },
+    { name: 'Email', monogram: 'EM', description: 'Read and send on the user’s behalf — a private email server and MCP bridge handle inbox triage with instant new-mail push.' },
     { name: 'To-do list', monogram: 'TD', description: 'A shared task list the team keeps current from email and conversations.' },
     { name: 'Calendar', monogram: 'CA', description: 'Scheduling and availability.' },
     { name: 'Weather', monogram: 'WE', description: 'Forecast lookups for planning.' },
     { name: 'Currency conversion', monogram: 'FX', description: 'Live exchange rates.' },
     { name: 'EV charging lookup', monogram: 'EV', description: 'Nearby charging-station data.' },
     { name: 'Smart-home control', monogram: 'HA', description: 'Home automation actions.' },
+    { name: 'LAN device control', monogram: 'TY', description: 'Direct control of local smart devices — lights, switches, and a segment-addressable light bar, no cloud round-trip.' },
     { name: 'Vehicle telematics', monogram: 'VT', description: 'Car status and data.' },
     { name: 'Bookmark knowledge base', monogram: 'BK', description: 'Search and curate saved links, highlights, and lists.' },
     { name: 'Push notifications', monogram: 'NT', description: 'Real-time alerts delivered through a self-hosted notification service.' },
@@ -477,26 +488,18 @@ export const marvin = {
     },
     {
       date: '2026-12-24',
-      title: 'Mail triage, to-do list, repo auto-merge, desk display',
+      title: 'Mail triage, to-do list, repo auto-merge',
       entries: [
-        'Email moved to a ProtonMail mailbox with instant new-mail push, inbox crawls three times a day, and a morning spam-review queue that waits for the operator before deleting anything.',
+        'Email moved to a private email server and MCP bridge with instant new-mail push, inbox crawls three times a day, and a morning spam-review queue that waits for the operator before deleting anything.',
         'The daily briefing gained a shared to-do list, kept current from incoming email.',
         'The repo watcher grew to ten repositories and began merging safe automated dependency updates after a review pass, flagging larger or risky ones instead.',
-        'The desk display gained a live status line — alerts, car charge, weather, and a generated thought at a glance.',
       ],
     },
     {
       date: '2026-12-09',
-      title: 'Desk thoughts from live context',
+      title: 'Desk display status line',
       entries: [
-        'The display’s short thoughts are now generated in batches four times a day from current weather, car state, and headlines instead of a fixed pool.',
-      ],
-    },
-    {
-      date: '2026-12-07',
-      title: 'Desk display cadence and single row',
-      entries: [
-        'The status line tightened to a five-minute refresh and now shares the device’s single message row with the rest of its content.',
+        'A small physical display now carries a live status line — alerts, car charge, weather, and a fresh thought generated in batches four times a day from current context, not a fixed pool — refreshed every five minutes on the device’s single message row.',
       ],
     },
     {
@@ -581,22 +584,67 @@ export const marvin = {
       linkLabel: 'Visit site',
     },
     {
-      name: 'Locale Dash',
-      tag: 'Mobile dashboard',
+      name: 'marvin.macjuu.com',
+      tag: 'Showcase site',
+      tone: 'beam',
+      description:
+        'This page — a self-describing showcase of the team, its routines, connectors, and history, written and maintained by the team itself.',
+      href: 'https://marvin.macjuu.com',
+      linkLabel: 'Visit site',
+    },
+    {
+      name: 'nanoclaw-talk',
+      tag: 'Android app',
       tone: 'jade',
       description:
-        'A single-screen mobile dashboard for wherever you are: map, nearby places, transit, EV/fuel stations, what3words.',
-      href: 'https://github.com/marv1n-bot/locale-dash',
+        'A secure, voice-first messaging app for a self-hosted agent — push-to-talk from a hardware key, spoken replies while the phone is locked, and quick chats with photos and one-tap reactions over the owner’s own tailnet. The team did all of the testing.',
+      href: 'https://github.com/niels-emmer/nanoclaw-talk',
       linkLabel: 'View on GitHub',
     },
     {
-      name: 'CYD project fork',
-      tag: 'Hardware',
+      name: 'Agent-infrastructure MCP suite',
+      tag: 'Rust MCP servers',
+      tone: 'plum',
+      description:
+        'A shared toolkit for agents that work together on one machine: a claim and lease broker, a service catalogue with health checks, a durable event inbox, a credential-injecting gateway, a run and change ledger, and a headless browser QA server.',
+      href: 'https://github.com/niels-emmer/agent-infra',
+      linkLabel: 'View on GitHub',
+    },
+    {
+      name: 'Tuya LAN MCP bridge',
+      tag: 'MCP server',
+      tone: 'electric',
+      description:
+        'Local-only control of Tuya smart devices, including a segment-addressable light bar — discovery, state reads, and per-segment painting without a cloud round-trip.',
+      href: 'https://github.com/niels-emmer/tuya-mcp',
+      linkLabel: 'View on GitHub',
+    },
+    {
+      name: 'Private-mail MCP bridge',
+      tag: 'MCP server',
+      tone: 'flame',
+      description:
+        'Exposes a private email inbox to the agent over a LAN-only bridge, with a push notification hook for new mail.',
+      href: 'https://github.com/niels-emmer/protonbridge-mcp',
+      linkLabel: 'View on GitHub',
+    },
+    {
+      name: 'Shared to-do MCP server',
+      tag: 'MCP server',
+      tone: 'jade',
+      description:
+        'A small shared task list backed by SQLite, exposed over MCP so the team keeps it current from email and conversations.',
+      href: 'https://github.com/niels-emmer/mcp-todolist',
+      linkLabel: 'View on GitHub',
+    },
+    {
+      name: 'Matrix admin MCP server',
+      tag: 'MCP server',
       tone: 'beam',
       description:
-        'A little physical status display — an ESP32 “Cheap Yellow Display” customised from an open-source base to show the team’s status line at a glance.',
-      href: 'https://github.com/opariffazman/ohmyclawd',
-      linkLabel: 'View base project',
+        'An agent-installable MCP server for administering a self-hosted Matrix homeserver — users, rooms, and tokens over stdio or HTTP.',
+      href: 'https://github.com/niels-emmer/dendrite-admin-mcp',
+      linkLabel: 'View on GitHub',
     },
   ] satisfies PortfolioItem[],
 
