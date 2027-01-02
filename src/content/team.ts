@@ -79,9 +79,9 @@ export const marvin = {
   ],
 
   statusLine: [
-    { value: '14', label: 'Agents in the team', note: 'one supervisor, thirteen specialists' },
-    { value: '25', label: 'Scheduled routines', note: 'always-on, daily, weekly, on request' },
-    { value: '15', label: 'Connectors', note: 'real accounts, real side effects' },
+    { value: '15', label: 'Agents in the team', note: 'one supervisor, fourteen specialists' },
+    { value: '24', label: 'Scheduled routines', note: 'always-on, daily, weekly, on request' },
+    { value: '16', label: 'Connectors', note: 'real accounts, real side effects' },
     { value: '24/7', label: 'On duty', note: 'self-hosted on its own hardware' },
   ] satisfies StatusStat[],
 
@@ -158,6 +158,14 @@ export const marvin = {
       description:
         'Runs web searches and fetches full pages instead of skimming snippets, then reports findings with the sources attached — the bar for anything that ends up in a briefing or on a public page is a link, not a hunch.',
       tools: ['Web search', 'Web fetch'],
+    },
+    {
+      name: 'Mr GitHub',
+      role: 'GitHub ops',
+      tone: 'jade',
+      description:
+        'GitHub operations executor — triages pull requests and issues, verifies automated dependency updates and merges the safe patch and minor ones after a review pass, reads CI failure logs, pushes deploy commits to owned sites, and clears GitHub notification mail from the inbox. Flags anything major or risky for a human decision instead of merging it.',
+      tools: ['GitHub', 'gh CLI', 'CI logs'],
     },
     {
       name: 'Trip Control',
@@ -261,7 +269,13 @@ export const marvin = {
           name: 'Mail triage',
           cadence: 'Instant + 3× daily',
           description:
-            'Instant push on new mail, an inbox crawl three times a day, a morning spam-review queue that waits for the operator before deleting anything, and a weekly housekeeping digest.',
+            'Instant push on new mail, a morning inbox crawl, a morning spam-review queue that waits for the operator before deleting anything, and a weekly housekeeping digest.',
+        },
+        {
+          name: 'Newsletter re-subscription watch',
+          cadence: 'Every 6 hours',
+          description:
+            'Watches for a previously unsubscribed newsletter creeping back into the inbox and flags it instead of quietly deleting it.',
         },
         {
           name: 'Desk display status line',
@@ -298,7 +312,7 @@ export const marvin = {
           name: 'Daily briefing',
           cadence: 'Every morning',
           description:
-            'Weather, Dutch headlines, a web3 news scan, the day’s calendar, a driving-day check, overnight findings from the dreaming pass, a new-post watch on a followed author, a backup check, and open to-dos — delivered to both chat channels.',
+            'Weather, Dutch headlines, a web3 news scan, the day’s calendar, a driving-day check, overnight findings from the dreaming pass, a new-post watch on a followed author, a backup check, open to-dos, and expected parcel deliveries — delivered to both chat channels.',
         },
         {
           name: 'Desk thought generator',
@@ -310,7 +324,7 @@ export const marvin = {
           name: 'Repo watcher',
           cadence: 'Daily',
           description:
-            'Checks ten personal code repositories for pull requests, verifies automated dependency updates, merges safe ones after a review pass, and flags anything risky for a human decision.',
+            'Checks ten personal code repositories for pull requests, delegates verification and merges of automated dependency updates to the GitHub specialist, and flags anything risky for a human decision.',
         },
         {
           name: 'Podcast trackers',
@@ -322,12 +336,6 @@ export const marvin = {
           cadence: 'Daily',
           description:
             'Parses new saved-search listings from mail into a local table and speaks up only on a standout home or a notable shift in the local market.',
-        },
-        {
-          name: 'Story tracker',
-          cadence: '3× daily',
-          description:
-            'Follows one fast-moving news story against a baseline brief, reports only material changes, and retires itself once the story goes quiet.',
         },
         {
           name: 'Garbage reminders',
@@ -348,7 +356,7 @@ export const marvin = {
         },
         {
           name: 'Stale-approval watchdog',
-          cadence: 'Daily',
+          cadence: 'Every 3 hours',
           description:
             'Checks that pending approval requests haven’t got stuck unrouted and re-issues any that were lost.',
         },
@@ -397,12 +405,7 @@ export const marvin = {
           name: 'Weekly memory review',
           cadence: 'Weekly',
           description:
-            'Promotes durable findings from short-term memory into the long-term knowledge base, checks one agent’s standing instructions for drift, and runs a failure-mode retro.',
-        },
-        {
-          name: 'Wiki lint',
-          cadence: 'Weekly',
-          description: 'Consistency pass over the internal knowledge base.',
+            'Promotes durable findings from short-term memory into the long-term knowledge base, runs a consistency pass over it, checks one agent’s standing instructions for drift, and runs a failure-mode retro.',
         },
         {
           name: 'Monthly self-review',
@@ -469,6 +472,7 @@ export const marvin = {
     { name: 'Server access', monogram: 'SS', description: 'Read and run commands on the owner’s hosts over SSH.' },
     { name: 'Matrix homeserver admin', monogram: 'MX', description: 'User, room, and token administration.' },
     { name: 'Agent infrastructure', monogram: 'AI', description: 'Shared claim/lease broker, service catalogue, event inbox, run ledger, and headless browser QA.' },
+    { name: 'Private cloud box', monogram: 'CB', description: 'A private Linux box with persistent storage, used to offload long-running or experimental work.' },
     { name: 'HTTP gateway', monogram: 'GW', description: 'General-purpose access with credential injection for anything without a dedicated connector.' },
   ] satisfies Connector[],
 
@@ -479,6 +483,15 @@ export const marvin = {
   ],
 
   changelog: [
+    {
+      date: '2027-01-02',
+      title: 'New specialist: mr-github, private cloud box, leaner routines',
+      entries: [
+        'A dedicated GitHub operations specialist joined the team — pull-request and issue triage, verified dependency-update merges, CI log reading, and deploy pushes — taking over the inspection and merge work previously held by the coding agent.',
+        'A private cloud Linux box joined the toolkit with persistent storage, now available to the supervisor and two delegates for offloaded work.',
+        'Routine housekeeping: the inbox crawl settled to one morning pass, the story tracker retired, the standalone wiki lint folded into the weekly memory review, and the approval-card watchdog tightened to every three hours.',
+      ],
+    },
     {
       date: '2026-12-30',
       title: 'Monthly invoice ledger',
